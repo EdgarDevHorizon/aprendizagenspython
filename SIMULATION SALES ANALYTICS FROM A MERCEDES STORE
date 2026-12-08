@@ -16,9 +16,9 @@ class car:
 class amg(car):
     def __init__(self, make, model, year, horsepower, sportmode, hibrid):
         super().__init__(make, model, year)
-        self.__horsepower = 480
-        self.sportmode = False
-        self.__hibrid = True
+        self.__horsepower = horsepower
+        self.sportmode = sportmode
+        self.__hibrid = hibrid
 
     def display_info(self):
         return f"{super().display_info()} with {self.__horsepower} HP"

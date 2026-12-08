@@ -1,3 +1,5 @@
+import warnings
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
@@ -17,7 +19,8 @@ df["valor_limpo"] = (
     .astype(str)
     .str.replace("R$", "", regex=False)
     .str.strip()
-    .str.replace(".", "", regex=False)
+    .str.replace(".", "", regex=False)   # remove o separador de milhar
+    .str.replace(",", ".", regex=False)  # converte a vírgula decimal para ponto
 )
 df["valor_limpo"] = pd.to_numeric(df["valor_limpo"], errors="coerce").fillna(0)
 
@@ -47,6 +50,10 @@ print(df.groupby("ano")["valor_limpo"].sum().map("R$ {:,.2f}".format))
 
 
 
+warnings.filterwarnings("ignore", category=UserWarning)  # Silencia os avisos de fontes
+plt.rcParams["font.family"] = (
+    "sans-serif"
+)
 sns.set_theme(style="whitegrid")
 fig, axes = plt.subplots(1, 2, figsize=(16, 6))
 
@@ -67,8 +74,3 @@ axes[1].set_xticks(df["ano"].dropna().unique())
 
 plt.tight_layout()
 plt.show()
-
-warnings.filterwarnings("ignore", category=UserWarning)  # Silencia os avisos de fontes
-plt.rcParams["font.family"] = (
-    "sans-serif"
-)
